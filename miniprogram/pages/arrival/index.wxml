@@ -1,0 +1,11 @@
+<button class="arrival-map" aria-label="查看样板动线" bindtap="route"><image class="map" src="/assets/arrival-map.webp" mode="widthFix" /></button>
+<view class="screen">
+  <view class="card">
+    <view class="row between"><view><text class="orange strong">✓ 已到达 · 演示</text><view class="h1">{{place.name}}</view><view class="meta">第 {{index + 1}} 站 · 建议停留 {{place.minutes}} 分钟</view></view><image class="character" src="/assets/nuannuan.webp" mode="aspectFit" /></view>
+    <view class="row between list-row small"><text>排队情况</text><text class="muted">暂无实时数据</text></view>
+    <view class="row between list-row small"><text>卫生间容量与开放状态</text><text class="muted">暂无实时数据</text></view>
+    <view class="meta">{{id === 'museum' ? '你喜欢历史，先从草原上的服饰故事听起吧。' : '到站后可查看详情或开始打卡。'}}</view>
+    <button class="primary" bindtap="next">▶ 听暖暖讲解</button><button class="link small return" bindtap="tour">返回伴游</button>
+  </view>
+  <view class="center meta">资料来源：康巴什区政府 · 开放信息请以现场为准</view>
+</view>

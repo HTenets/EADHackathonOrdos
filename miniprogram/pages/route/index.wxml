@@ -1,0 +1,6 @@
+<view class="screen">
+  <view wx:if="{{rows.length}}" class="map-wrap"><image class="map" src="/assets/{{desert ? 'desert' : 'route-map'}}.webp" mode="widthFix" /><text class="marker" style="left: {{x}}%; top: {{y}}%;">{{activeIndex + 1}}</text><text class="map-note tiny muted">路线示意</text></view>
+  <view class="space" /><view class="card"><button class="row list-row map-row" wx:for="{{rows}}" wx:key="id" data-id="{{item.id}}" bindtap="detail"><text class="timeline-index">{{index + 1}}</text><view class="grow"><text class="strong block">{{item.name}}</text><text class="muted tiny">{{item.start}} 到达{{item.transfer ? ' · ' + item.mode + ' ' + item.transfer + ' 分钟' : ''}}</text></view><text class="muted">›</text></button><text wx:if="{{!rows.length}}" class="muted">暂无可预览的样板路线。</text></view>
+  <view class="card row player" wx:if="{{rows.length}}"><button class="play" bindtap="play" aria-label="播放或暂停动线">{{playing ? 'Ⅱ' : '▶'}}</button><slider max="{{duration}}" value="{{cursor}}" activeColor="#d85500" block-size="16" bindchange="seek" /><text class="muted tiny">{{displayTime}} / 00:28</text></view>
+  <view class="meta center">样板动线 · 仅供行程预览</view>
+</view>

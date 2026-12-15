@@ -1,0 +1,14 @@
+<view class="screen">
+  <button class="card ask-user small" bindtap="command">{{prompt}} ✎</button>
+  <view class="row card ask-guide small"><image class="avatar" src="/assets/nuannuan.webp" mode="aspectFill" /><text>{{note}}</text></view>
+  <button class="map-button" bindtap="map"><image class="map" src="/assets/edit-map.webp" mode="widthFix" /></button>
+  <view class="card">
+    <view class="row between"><text class="h2">调整站点</text><text class="muted tiny">同一旗区内可调整顺序</text></view>
+    <view class="list-row" wx:for="{{rows}}" wx:key="id">
+      <view class="row"><view class="grow"><text class="strong block">{{item.name}}</text><text class="muted tiny">{{item.start}}–{{item.end}} · {{item.minutes}} 分钟</text></view><button data-id="{{item.id}}" data-offset="-1" class="link" bindtap="move" aria-label="上移">↑</button><button data-id="{{item.id}}" data-offset="1" class="link" bindtap="move" aria-label="下移">↓</button><button data-id="{{item.id}}" class="link small" bindtap="replace">换站</button><button data-id="{{item.id}}" class="link small" bindtap="remove">移除</button></view>
+      <view wx:if="{{item.transfer}}" class="tiny muted">{{item.mode}} {{item.transfer}} 分钟</view>
+    </view>
+    <view class="meta center orange">✓ 已重算游览时间和交通耗时</view>
+  </view>
+  <view class="meta center">康巴什样板动线 · 开放信息以现场为准</view><button class="primary" bindtap="apply">保存调整</button>
+</view>

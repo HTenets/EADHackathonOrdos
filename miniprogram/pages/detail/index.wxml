@@ -1,0 +1,9 @@
+<view class="screen">
+  <image class="hero-image" src="/assets/{{id === 'museum' ? 'detail-museum' : place.image}}.webp" mode="aspectFill" />
+  <view class="row between"><view><view class="h1">{{place.name}}</view><view class="meta">⌖ {{place.district}}</view></view><button wx:if="{{id === 'museum'}}" class="link" bindtap="favorite" aria-label="收藏景点">{{favorite ? '♥ 已收藏' : '♡ 收藏'}}</button></view>
+  <view wx:if="{{categories.length}}" class="card"><button wx:for="{{categories}}" wx:key="key" class="row list-row detail-row" data-name="{{item.title}}" bindtap="go">
+    <image class="thumb" src="/assets/{{item.image}}.webp" mode="aspectFill" /><view class="grow"><view class="row"><text class="pill small">{{item.type}}</text><text class="strong">{{item.title}}</text></view><text class="muted small">{{item.description}}</text></view><text class="muted">›</text>
+  </button></view>
+  <view wx:else class="card muted">该站点的详细介绍待补充。</view>
+  <view class="meta center">资料来源：鄂尔多斯市政府、康巴什区政府</view><view class="meta center">价格及开放信息请以现场为准</view>
+</view>

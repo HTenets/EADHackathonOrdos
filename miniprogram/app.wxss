@@ -1,0 +1,61 @@
+page { background: #fbf6ef; color: #4b2418; font: 28rpx/1.5 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+view, text, image, button, textarea, input, slider { box-sizing: border-box; }
+button { margin: 0; padding: 0; color: inherit; background: transparent; font-size: inherit; line-height: inherit; }
+button::after { border: 0; }
+image { display: block; }
+.screen { padding: 22rpx 26rpx 30rpx; padding-bottom: calc(30rpx + env(safe-area-inset-bottom)); }
+.card { background: #fffdfb; border-radius: 27rpx; padding: 22rpx 26rpx; margin-bottom: 20rpx; box-shadow: 0 7rpx 26rpx #83664910; }
+.soft { background: #fff1e1; }
+.h1,.h2,.strong { font-weight: 700; }
+.h1 { font-size: 45rpx; line-height: 1.25; }
+.h2 { font-size: 34rpx; line-height: 1.32; }
+.muted { color: #755d50; }
+.small { font-size: 24rpx; }
+.tiny { font-size: 21rpx; }
+.orange { color: #ba4501; }
+.center { text-align: center; }
+.row { display: flex; align-items: center; gap: 16rpx; }
+.between { justify-content: space-between; }
+.grow { flex: 1; min-width: 0; }
+.block { display: block; }
+.pill { padding: 5rpx 17rpx; border-radius: 100rpx; color: #ac3d00; background: #fcebd8; white-space: nowrap; }
+.primary,.outline { border-radius: 999rpx; min-height: 74rpx; padding: 14rpx 23rpx; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.primary { background: #d55300; color: white; }
+.outline { border: 2rpx solid #cc4d00; color: #71300e; background: #fffaf4; }
+.link { color: #ad3f00; min-height: 52rpx; padding: 6rpx 4rpx; }
+.list-row { padding: 18rpx 0; min-height: 72rpx; }
+.list-row+.list-row { border-top: 1rpx solid #eee2d8; }
+.hero-image { width: 100%; height: 308rpx; border-radius: 26rpx; margin-bottom: 16rpx; }
+.thumb { width: 158rpx; height: 94rpx; border-radius: 14rpx; flex: none; }
+.avatar { width: 76rpx; height: 76rpx; border-radius: 50%; background: #ffe9d6; flex: none; }
+.meta { font-size: 22rpx; color: #755d50; margin: 12rpx 0 16rpx; }
+.space { height: 16rpx; }
+.input { width: 100%; border: 2rpx solid #eab995; background: #fffaf4; border-radius: 18rpx; padding: 18rpx; min-height: 70rpx; }
+.chips { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.chip { background: #fffdf9; border: 2rpx solid #f1e2d5; padding: 12rpx 19rpx; border-radius: 999rpx; font-size: 25rpx; }
+.chip.on { color: #aa3a00; background: #ffead6; border-color: #d95704; font-weight: 700; }
+.map { width: 100%; display: block; border-radius: 26rpx; }
+.map-wrap { position: relative; overflow: hidden; border-radius: 26rpx; }
+.marker { position: absolute; transform: translate(-50%,-50%); min-width: 54rpx; height: 54rpx; line-height: 50rpx; border: 4rpx solid white; border-radius: 50%; color: white; background: #da5504; text-align: center; font-weight: 700; box-shadow: 0 3rpx 14rpx #67340b60; }
+.home { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4rpx; padding: 22rpx 24rpx 32rpx; }
+.slogan { width: 100%; }
+.mascot-home { width: 89%; }
+.mascot-home image { width: 100%; }
+.timeline-index { flex: none; width: 40rpx; height: 40rpx; line-height: 40rpx; border-radius: 50%; background: #d55300; color: white; text-align: center; font-weight: 700; }
+.segment { border-bottom: 4rpx solid transparent; padding: 12rpx 6rpx; }
+.segment.on { border-color: #da5500; font-weight: 700; color: #ab3b00; }
+.map-note { position: absolute; right: 12rpx; bottom: 12rpx; background: #fffbed; border-radius: 100rpx; padding: 4rpx 12rpx; }
+.stats { display: flex; text-align: center; justify-content: space-around; }
+.stats>view { flex: 1; }
+.stats>view+view { border-left: 1rpx solid #eee1d5; }
+.service { flex: 1; text-align: center; padding: 14rpx 2rpx; white-space: nowrap; color: #ae4206; }
+.guide-hero { margin: 0 -26rpx; width: calc(100% + 52rpx); }
+.player { padding: 10rpx 0; }
+.play { width: 66rpx; height: 66rpx; flex: none; border-radius: 50%; background: #d55300; color: #fff; display: flex; align-items: center; justify-content: center; }
+.player slider { flex: 1; min-width: 0; margin: 0 12rpx; }
+.ask-user { margin-left: 116rpx; background: #fde7d1; }
+.ask-guide { margin-right: 24rpx; }
+.poster-media { width: 100%; border-radius: 21rpx; }
+.poster-canvas { width: 700px; height: 850px; position: fixed; left: -9999px; }
+.preview-wrap { position: relative; }
+.preview-wrap .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); }

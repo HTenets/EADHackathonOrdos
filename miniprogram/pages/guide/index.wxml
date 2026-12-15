@@ -1,0 +1,11 @@
+<view class="screen guide-screen">
+  <image class="guide-hero" src="/assets/guide.webp" mode="widthFix" />
+  <view class="guide-body">
+    <view class="row between"><view><text class="orange small strong">暖暖正在讲解</text><view class="h1">{{place.name}}</view></view><image class="guide-avatar" src="/assets/nuannuan.webp" /></view>
+    <view class="guide-tag">鄂尔多斯 · 建筑与草原生活</view>
+    <view class="card guide-card"><text class="guide-text">{{text}}</text></view>
+    <view class="row player"><button class="play" bindtap="toggle">{{playing ? 'Ⅱ' : '▶'}}</button><slider value="{{progress}}" activeColor="#d55300" backgroundColor="#ead9c9" disabled /><text class="tiny muted">{{playing ? '播放中' : '文字讲解'}}</text></view>
+    <view class="meta">文字讲解可用 · 语音素材暂未接入。内容为公开资料整理样板，请以现场展陈为准。</view>
+    <view class="row"><button class="outline grow" bindtap="source">查看资料说明</button><button class="primary grow" bindtap="ask">问暖暖</button></view>
+  </view>
+</view>

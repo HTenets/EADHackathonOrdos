@@ -1,0 +1,6 @@
+<view class="home">
+  <image class="slogan" src="/assets/home-slogan.webp" mode="widthFix" aria-label="探寻城市底蕴，感受暖城温度" />
+  <button class="mascot-home" aria-label="点击暖暖，一句话规划" bindtap="plan">
+    <image src="/assets/home-hero.webp" mode="widthFix" />
+  </button>
+</view>

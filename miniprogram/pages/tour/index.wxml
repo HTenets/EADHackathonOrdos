@@ -1,0 +1,11 @@
+<view class="screen">
+  <view class="row between small muted"><text>第 {{index + 1}} 站 / 共 {{total || 1}} 站</text><button wx:if="{{next}}" class="link small" bindtap="next">→ 下一站 {{nextName}}</button></view>
+  <view class="card stop-card">
+    <button class="wide" bindtap="detail"><image class="hero-image" src="/assets/{{id === 'museum' ? 'museum' : place.image}}.webp" mode="aspectFill" /></button>
+    <view class="row between"><text class="h2">{{place.name}}</text><text class="pill tiny">{{arrived ? '✓ 已到达' : '待到达'}}</text></view>
+    <view class="stats list-row small"><view><text class="block">排队情况</text><text class="muted tiny">暂无实时数据</text></view><view><text class="block">卫生间容量与开放状态</text><text class="muted tiny">暂无实时数据</text></view></view>
+  </view>
+  <view class="card"><view class="row between"><text class="h2">暖暖讲解 <text class="orange">▏▎▏</text></text><button class="link small" bindtap="listen">看全文 ›</button></view><view class="small">{{summary}}</view><view class="row player"><button class="play" bindtap="listen" aria-label="听讲解">▶</button><text class="muted small">听暖暖讲解</text></view><view class="meta">资料来源：场馆介绍 · 请以现场为准</view></view>
+  <view class="card row service-list small"><button class="service" bindtap="detail">景区详情</button><button class="service" data-name="卫生间" bindtap="go">卫生间</button><button class="service" data-name="附近美食" bindtap="go">附近美食</button><button class="service" data-name="排队情况" bindtap="go">排队情况</button></view>
+  <view class="row between"><button class="row" data-page="ask" bindtap="go"><image class="avatar" src="/assets/nuannuan.webp" mode="aspectFill" /><text class="small">问暖暖</text></button><button wx:if="{{arrived}}" class="primary" bindtap="checkin">一键打卡</button><button wx:else class="primary" bindtap="arrive">到达体验</button><button class="link small" data-name="返程" bindtap="go">↩ 返程</button></view>
+</view>

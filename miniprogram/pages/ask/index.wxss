@@ -1,0 +1,1 @@
+.ask-page { height: 100vh; display: flex; flex-direction: column; }.ask-scroll { flex: 1; height: 0; }.ask-input { padding: 12rpx 24rpx calc(12rpx + env(safe-area-inset-bottom)); background: #fffaf4; border-top: 1rpx solid #ead9c7; }.sources { margin-top: 15rpx; }.sources .chip { font-size: 21rpx; padding: 7rpx 12rpx; }

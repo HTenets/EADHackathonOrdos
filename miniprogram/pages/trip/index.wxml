@@ -1,0 +1,19 @@
+<view class="screen">
+  <button class="planner-entry row" data-page="planner" bindtap="go">
+    <image class="avatar" src="/assets/nuannuan.webp" mode="aspectFill" />
+    <text class="muted grow">一句话规划或调整行程</text><text class="orange">▏▎▋▎▏</text>
+  </button>
+  <view class="row between trip-head"><text class="h1">{{title}}</text><button class="link small" bindtap="map">展开地图 ›</button></view>
+  <view class="row small" wx:if="{{days.length}}"><button wx:for="{{days}}" wx:key="*this" class="segment {{day === index ? 'on' : ''}}" data-index="{{index}}" bindtap="pickDay">第{{index + 1}}天 · {{item}}</button></view>
+  <view class="card">
+    <block wx:for="{{rows}}" wx:key="id">
+      <view wx:if="{{item.transfer}}" class="transfer muted tiny">{{item.mode}} {{item.transfer}} 分钟</view>
+      <button class="row stop" data-id="{{item.id}}" bindtap="detail"><text class="timeline-index">{{index + 1}}</text><image class="thumb" src="/assets/{{item.image}}.webp" mode="aspectFill" /><view class="grow"><text class="strong block">{{item.name}}</text><text class="muted tiny">{{item.start}}–{{item.end}} · {{item.minutes}} 分钟</text></view><text class="muted">›</text></button>
+    </block>
+    <text class="muted" wx:if="{{!rows.length}}">{{note || '暂无行程'}}</text>
+    <button wx:if="{{rows.length}}" class="list-row adjust small muted" data-page="edit" bindtap="go">↕ 调整站点</button>
+  </view>
+  <button class="card row between budget" data-page="budget" bindtap="go"><text class="strong">总预算 ¥{{budget}}</text><text class="orange strong">{{difference >= 0 ? '剩余' : '超出'}} ¥{{difference >= 0 ? difference : -difference}} ›</text></button>
+  <view class="meta center">{{note || '资料来源：鄂尔多斯市政府'}} · 价格及开放信息请以现场为准</view>
+  <button class="primary" bindtap="start">{{rows.length ? '开始行程' : '暂无可开始的行程'}}</button>
+</view>

@@ -1,0 +1,9 @@
+.guide-screen { padding-top: 0; }
+.guide-hero { width: calc(100% + 52rpx); margin: 0 -26rpx 16rpx; height: 420rpx; object-fit: cover; }
+.guide-body { position: relative; }
+.guide-avatar { width: 112rpx; height: 112rpx; object-fit: contain; }
+.guide-tag { color: #a64408; background: #ffead6; border-radius: 999rpx; display: inline-block; padding: 7rpx 16rpx; font-size: 21rpx; margin: 12rpx 0; }
+.guide-card { margin-top: 8rpx; }
+.guide-text { line-height: 1.9; }
+.player slider { flex: 1; }
+.guide-body .meta { line-height: 1.6; }

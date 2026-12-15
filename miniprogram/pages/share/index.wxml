@@ -1,0 +1,14 @@
+<view class="screen">
+  <view class="row between"><view><view class="orange strong small">打卡已保存</view><view class="h1">把暖城记下来</view></view><image class="avatar" src="/assets/nuannuan.webp" mode="aspectFill" /></view>
+  <view class="preview-wrap poster-preview">
+    <image class="poster-media" src="{{poster || previewImage}}" mode="aspectFill" />
+    <view class="poster-title"><text class="block strong">{{place.name}}</text><text class="tiny">蕴城知暖 · {{spot}}</text></view>
+  </view>
+  <view class="label strong">朋友圈文案 · 可编辑</view>
+  <textarea class="input caption" maxlength="120" value="{{caption}}" bindinput="edit" />
+  <view class="row share-actions"><button class="outline grow" bindtap="copy">复制文案</button><button class="primary grow" bindtap="createPoster">{{created ? '重新生成海报' : '生成海报'}}</button></view>
+  <view wx:if="{{created}}" class="row share-actions"><button class="outline grow" bindtap="savePoster">保存海报</button><button class="primary grow" open-type="share">分享小程序</button></view>
+  <button class="list-row link" bindtap="toVideo">剪成 15 秒短视频 ›</button>
+  <view class="meta center">分享由你主动发起 · 打卡记录已关联行程</view>
+  <canvas canvas-id="poster" class="poster-canvas" />
+</view>

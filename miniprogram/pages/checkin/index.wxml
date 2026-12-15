@@ -1,0 +1,18 @@
+<view class="screen">
+  <view class="step small muted">到达景点 · 记录此刻</view>
+  <view class="h1">{{place.name}}</view>
+  <view class="meta">挑一个合适的机位，也可以选照片留作纪念</view>
+  <view class="preview-wrap" bindtap="choosePhoto">
+    <image class="checkin-visual" src="{{photo || spots[selected].image}}" mode="aspectFill" />
+    <view class="photo-tip">{{photo ? '已选择照片 · 点击更换' : '＋ 选择照片或现场拍摄'}}</view>
+  </view>
+  <view class="row between section-title"><text class="h2">推荐机位</text><text class="tiny muted">基于场景建议</text></view>
+  <view class="spot-list">
+    <button wx:for="{{spots}}" wx:key="name" class="spot {{selected === index ? 'spot-on' : ''}}" data-index="{{index}}" bindtap="chooseSpot">
+      <image src="{{item.image}}" mode="aspectFill" /><view class="grow"><text class="strong block">{{item.name}}</text><text class="tiny muted block">{{item.detail}}</text></view><text class="pill">{{item.angle}}</text>
+    </button>
+  </view>
+  <view class="meta">机位与光线为样板建议，请以现场情况为准。</view>
+  <button class="primary" bindtap="savePhoto">完成打卡 · 写分享文案</button>
+  <button class="link skip" bindtap="skipPhoto">暂不选照片，直接打卡</button>
+</view>

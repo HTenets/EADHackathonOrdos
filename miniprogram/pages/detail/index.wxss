@@ -1,0 +1,1 @@
+.detail-row { width: 100%; text-align: left; }.detail-row .pill { padding-left: 9rpx; padding-right: 9rpx; }

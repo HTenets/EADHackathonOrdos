@@ -1,0 +1,11 @@
+<view class="ask-page">
+  <scroll-view class="ask-scroll" scroll-y="{{true}}" scroll-with-animation="{{true}}" scroll-into-view="{{scrollInto}}"><view class="screen">
+    <view class="row card ask-guide"><image class="avatar" src="/assets/nuannuan.webp" mode="aspectFill" /><text class="small">你好，我在博物院附近，可以问我路线、无障碍和开放信息。</text></view>
+    <view class="card ask-user small">我带着老人，入口离展厅远吗？附近卫生间在哪里？</view>
+    <image class="map" src="/assets/service-map.webp" mode="widthFix" /><view class="meta center">康巴什 · 示意位置</view>
+    <view class="card ask-guide"><text class="orange strong block">暖暖 · 本地资料</text><text class="small">离入口的步行距离因您所在位置而异。建议到入口服务台询问最近的卫生间和无障碍通道，开放情况请以现场指引为准。</text><view class="chips sources"><button class="chip" bindtap="source">康巴什区政府</button><button class="chip" bindtap="source">景区现场信息</button></view></view>
+    <block wx:for="{{messages}}" wx:key="index"><view class="card ask-user small">{{item.question}}</view><view class="card ask-guide small" id="answer-{{item.index}}"><text class="orange strong block">暖暖 · 本地资料</text>{{item.reply}}</view></block>
+    <view class="chips"><button class="chip" wx:for="{{quick}}" wx:key="*this" data-question="{{item}}" bindtap="send">{{item}}</button></view>
+  </view></scroll-view>
+  <view class="row ask-input"><input class="input grow" maxlength="180" value="{{draft}}" placeholder="继续问暖暖…" confirm-type="send" bindinput="input" bindconfirm="send" /><button class="play" bindtap="send" aria-label="发送">↑</button></view>
+</view>

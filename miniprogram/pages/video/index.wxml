@@ -1,0 +1,18 @@
+<view class="screen">
+  <view class="row between"><view><view class="orange small strong">15 秒 · 3 个镜头</view><view class="h1">把今天剪成故事</view></view><image class="avatar" src="/assets/nuannuan.webp" /></view>
+  <view class="video-frame">
+    <image src="/assets/{{current.image}}.webp" mode="aspectFill" />
+    <view class="video-caption">{{current.subtitle}}</view>
+    <button class="play video-play" bindtap="toggle">{{playing ? 'Ⅱ' : '▶'}}</button>
+    <view class="video-time">00:{{elapsed || '00'}} / 00:15</view>
+  </view>
+  <view class="row between section-title"><text class="h2">分镜脚本</text><text class="tiny muted">点选预览，编辑拍摄提示</text></view>
+  <view class="clip-list">
+    <button wx:for="{{clips}}" wx:key="time" class="clip-row {{selected === index ? 'clip-on' : ''}}" data-index="{{index}}" bindtap="pick">
+      <image src="/assets/{{item.image}}.webp" mode="aspectFill" /><view class="grow"><text class="strong block">{{item.time}}</text><text class="small block">{{item.text}}</text><text class="tiny muted block">{{item.subtitle}}</text></view>
+    </button>
+  </view>
+  <textarea class="input script-note" value="{{caption}}" bindinput="edit" maxlength="120" placeholder="写一句片尾文案" />
+  <view class="meta">素材为镜头建议和图片预览。此原型保存脚本，成片需现场拍摄后剪辑。</view>
+  <button class="primary" bindtap="export">保存脚本与拍摄清单</button>
+</view>

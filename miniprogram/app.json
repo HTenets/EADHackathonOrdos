@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/trip/index",
+    "pages/tour/index",
+    "pages/me/index",
+    "pages/arrival/index",
+    "pages/checkin/index",
+    "pages/share/index",
+    "pages/planner/index",
+    "pages/edit/index",
+    "pages/budget/index",
+    "pages/detail/index",
+    "pages/video/index",
+    "pages/guide/index",
+    "pages/ask/index",
+    "pages/route/index",
+    "pages/pending/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "蕴城知暖",
+    "navigationBarBackgroundColor": "#fbf6ef",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fbf6ef"
+  },
+  "tabBar": {
+    "color": "#776c62",
+    "selectedColor": "#c74d03",
+    "backgroundColor": "#fffdf9",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-on.png"
+      },
+      {
+        "pagePath": "pages/trip/index",
+        "text": "行程",
+        "iconPath": "assets/tab-trip.png",
+        "selectedIconPath": "assets/tab-trip-on.png"
+      },
+      {
+        "pagePath": "pages/tour/index",
+        "text": "伴游",
+        "iconPath": "assets/tab-tour.png",
+        "selectedIconPath": "assets/tab-tour-on.png"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的",
+        "iconPath": "assets/tab-me.png",
+        "selectedIconPath": "assets/tab-me-on.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

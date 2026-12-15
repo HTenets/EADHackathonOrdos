@@ -1,0 +1,1 @@
+.arrival-map { width: 100%; }.arrival-map .map { border-radius: 0; }.character { width: 158rpx; height: 162rpx; flex: none; }.return { width: 100%; }

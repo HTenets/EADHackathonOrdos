@@ -1,0 +1,6 @@
+.planner-entry { width: 100%; padding: 12rpx 18rpx; border: 2rpx solid #dda37b; border-radius: 100rpx; text-align: left; background: #fffaf5; }
+.trip-head { margin: 25rpx 0 8rpx; }
+.stop { width: 100%; text-align: left; min-height: 96rpx; }
+.transfer { padding: 12rpx 0 12rpx 56rpx; }
+.adjust { display: block; width: 100%; border-top: 1rpx solid #eee0d3; margin-top: 18rpx; }
+.budget { width: 100%; }

@@ -1,0 +1,12 @@
+.video-frame { position: relative; height: 390rpx; overflow: hidden; border-radius: 24rpx; margin: 22rpx 0; background: #4a3024; }
+.video-frame image { width: 100%; height: 100%; opacity: .9; }
+.video-caption { position: absolute; bottom: 48rpx; left: 24rpx; color: white; font-size: 30rpx; text-shadow: 0 2rpx 8rpx #000; }
+.video-play { position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%); }
+.video-time { position: absolute; right: 16rpx; bottom: 14rpx; font-size: 20rpx; color: white; }
+.section-title { margin: 20rpx 0 10rpx; }
+.clip-list { border-radius: 20rpx; background: #fffdfb; padding: 0 16rpx; }
+.clip-row { display: flex; align-items: center; gap: 16rpx; width: 100%; padding: 14rpx 0; text-align: left; border-bottom: 1rpx solid #eee2d8; }
+.clip-row:last-child { border-bottom: 0; }
+.clip-row image { width: 124rpx; height: 86rpx; border-radius: 12rpx; flex: none; }
+.clip-on { color: #af4303; }
+.script-note { margin-top: 18rpx; height: 100rpx; background: #fffdfb; }

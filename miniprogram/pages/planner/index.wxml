@@ -1,0 +1,7 @@
+<view class="screen planner">
+  <image class="planner-mascot" src="/assets/planner-guide.webp" mode="widthFix" />
+  <view class="h1 center">想怎么逛鄂尔多斯？</view><view class="meta center">说说时间、预算和喜好，暖暖来安排</view>
+  <view class="row between flags-head"><text class="h2">想去的旗区</text><text class="muted small">可多选</text></view>
+  <view class="flags"><button wx:for="{{flags}}" wx:key="name" class="chip {{item.on ? 'on' : ''}}" data-name="{{item.name}}" bindtap="toggle">{{item.name}}{{item.on ? ' ✓' : ''}}</button></view>
+  <view class="card composer"><textarea class="input" auto-height="{{true}}" maxlength="240" value="{{prompt}}" bindinput="input" placeholder="说说你想怎样玩" /><view class="row between"><button class="link small" bindtap="voice">▏▎▏ 语音输入</button><button class="primary" bindtap="submit">生成行程 →</button></view></view>
+</view>

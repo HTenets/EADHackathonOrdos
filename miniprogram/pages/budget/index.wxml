@@ -1,0 +1,15 @@
+<view class="screen">
+  <button class="card row budget-input" bindtap="change"><image class="avatar" src="/assets/nuannuan.webp" mode="aspectFill" /><text class="grow">预算 ¥{{budget}}，保留主要体验。</text><text class="orange small">修改</text></button>
+  <view class="card"><view class="stats">
+    <view><text class="muted small block">总预算</text><text class="h2">¥{{budget}}</text></view>
+    <view><text class="muted small block">预计花费</text><text class="h2">¥{{base}}</text></view>
+    <view><text class="muted small block">{{balance >= 0 ? '剩余预算' : '超出预算'}}</text><text class="h2 orange">¥{{balance >= 0 ? balance : -balance}}</text></view>
+  </view><view class="space" />
+  <view class="row list-row" wx:for="{{rows}}" wx:key="label"><text class="pill">{{item.label}}</text><text class="muted grow">{{item.detail}}</text><text class="strong">¥{{item.cost}}</text></view></view>
+  <view class="card soft"><view class="h2">暖暖的省钱建议</view><view class="meta">保留主要体验，先调整这些花费。</view>
+    <view wx:if="{{hasHotel}}" class="row between list-row"><text>✓ 景观房换成标准间</text><text class="orange strong">省 ¥60</text></view>
+    <view class="row between list-row"><text>✓ 取消纪念品预留</text><text class="orange strong">省 ¥40</text></view>
+    <view class="row between list-row strong"><text>调整后 ¥{{adjusted}}</text><text class="orange">{{remaining >= 0 ? '剩余' : '超出'}} ¥{{remaining >= 0 ? remaining : -remaining}}</text></view>
+  </view>
+  <view class="meta center">暖暖行程估算 · 价格请以现场为准</view><button class="primary" bindtap="apply">{{applied ? '返回行程' : '应用建议'}}</button>
+</view>
