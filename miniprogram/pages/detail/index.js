@@ -1,5 +1,5 @@
 const { places, categories, localCategories } = require('../../lib/data');
-const { read, save, toast, openFromEvent } = require('../../lib/session');
+const { read, save, toast } = require('../../lib/session');
 Page({
   onLoad(options) {
     const id = places[options.id] ? options.id : 'museum';
@@ -13,5 +13,9 @@ Page({
     save({ favorite: favoriteIds.includes('museum'), favoriteIds }); this.setData({ favorite: favoriteIds.includes(this.data.id) });
     toast(this.data.favorite ? '已收藏' : '已取消收藏');
   },
-  go: openFromEvent,
+  recommendation(event) {
+    const item = this.data.categories.find(row => row.key === event.currentTarget.dataset.key);
+    if (!item) return;
+    wx.showModal({ title: item.type + ' · ' + item.title, content: item.description + '\n\n入选理由：' + item.reason + '\n\n资料来源：' + item.source + '\n\n价格和开放信息请以现场为准。', showCancel: false, confirmText: '知道了' });
+  },
 });

@@ -1,6 +1,10 @@
 const { answer } = require('../../lib/data');
 Page({
   data: { draft: '', quick: ['无障碍入口', '卫生间位置', '场馆开放'], messages: [] },
+  onLoad(options) {
+    if (!options.q) return;
+    this.send({ currentTarget: { dataset: { question: options.q } } });
+  },
   input(event) { this.setData({ draft: event.detail.value }); },
   send(event) {
     const value = event.currentTarget.dataset.question || this.data.draft.trim();
