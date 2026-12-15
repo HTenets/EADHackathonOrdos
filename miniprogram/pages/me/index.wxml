@@ -5,14 +5,15 @@
     <button class="list-row row full" data-name="库布其沙漠一日游" bindtap="go"><image class="thumb" src="/assets/desert.webp" mode="aspectFill" /><view class="grow"><text class="strong block">库布其沙漠一日游</text><text class="muted tiny">2026.08.16 · 样例</text></view><text class="muted small">已结束</text></button>
   </view>
   <view class="card">
-    <button wx:if="{{recent}}" class="list-row row full" data-name="我的打卡" bindtap="go"><image class="thumb" src="{{recent.photo || '/assets/museum-thumb.webp'}}" mode="aspectFill" /><view class="grow"><text class="strong block">{{recent.name}}</text><text class="muted tiny">最近打卡 · {{recent.spot}}</text></view><text class="muted small">{{count}} 次 ›</text></button>
-    <button wx:else class="list-row row full" data-name="我的打卡" bindtap="go"><text class="orange">◎</text><text class="grow strong">我的打卡</text><text class="muted small">{{count}} 次　›</text></button>
+    <view wx:if="{{recent}}" class="list-row row full"><image class="thumb" src="{{recent.photo || '/assets/museum-thumb.webp'}}" mode="aspectFill" /><view class="grow"><text class="strong block">{{recent.name}}</text><text class="muted tiny">最近打卡 · {{recent.spot}} · {{recent.date}}</text></view><text class="muted small">{{count}} 次</text></view>
+    <view wx:else class="list-row row full"><text class="orange">◎</text><text class="grow strong">我的打卡</text><text class="muted small">{{count}} 次</text></view>
     <view wx:for="{{visits}}" wx:key="time" class="visit-row row">
       <image class="thumb" src="{{item.photo || '/assets/museum-thumb.webp'}}" mode="aspectFill" />
-      <view class="grow"><text class="strong block">{{item.name}}</text><text class="muted tiny">{{item.date}} · {{item.spot}}</text></view>
+      <view class="grow"><text class="strong block">{{item.name}}</text><text class="muted tiny">{{item.date}} · {{item.spot}}</text><text class="tiny muted block">行程 · {{item.route}}</text></view>
       <text class="orange tiny">已打卡</text>
     </view>
-    <button class="list-row row full" data-name="我的收藏" bindtap="go"><text class="orange">♡</text><text class="grow strong">我的收藏</text><text class="muted small">{{favorite ? '1' : '0'}} 处　›</text></button>
+    <view class="list-row row full"><text class="orange">♡</text><text class="grow strong">我的收藏</text><text class="muted small">{{favoriteCount}} 处</text></view>
+    <button wx:for="{{favorites}}" wx:key="id" class="row list-row full" data-id="{{item.id}}" bindtap="favorite"><image class="thumb" src="/assets/{{item.image}}.webp" mode="aspectFill" /><text class="grow strong">{{item.name}}</text><text class="muted">›</text></button>
     <button class="list-row row full" data-name="出游偏好" bindtap="go"><text class="orange">◇</text><text class="grow strong">出游偏好</text><text class="muted small">人文历史　›</text></button>
     <button class="list-row row full" data-name="设置" bindtap="go"><text class="orange">⚙</text><text class="grow strong">设置</text><text class="muted">›</text></button>
   </view>

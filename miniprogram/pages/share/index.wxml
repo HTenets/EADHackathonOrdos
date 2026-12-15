@@ -2,7 +2,7 @@
   <view class="row between"><view><view class="orange strong small">打卡已保存</view><view class="h1">把暖城记下来</view></view><image class="avatar" src="/assets/nuannuan.webp" mode="aspectFill" /></view>
   <view class="preview-wrap poster-preview">
     <image class="poster-media" src="{{poster || previewImage}}" mode="aspectFill" />
-    <view class="poster-title"><text class="block strong">{{place.name}}</text><text class="tiny">蕴城知暖 · {{spot}}</text></view>
+    <view class="poster-title"><text class="block strong">{{place.name}}</text><text class="tiny">{{dateText}} · {{tripTitle}}</text></view>
   </view>
   <view class="label strong">朋友圈文案 · 可编辑</view>
   <textarea class="input caption" maxlength="120" value="{{caption}}" bindinput="edit" />

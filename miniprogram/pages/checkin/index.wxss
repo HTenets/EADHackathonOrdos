@@ -1,11 +1,9 @@
 .step { margin: 4rpx 0 10rpx; color: #b14a08; }
-.section-title { margin: 24rpx 0 12rpx; }
+.pin { color: #d55300; font-size: 42rpx; }
 .checkin-visual { width: 100%; height: 360rpx; border-radius: 24rpx; background: #f1dfc9; }
 .preview-wrap { position: relative; margin: 20rpx 0; }
 .photo-tip { position: absolute; right: 18rpx; bottom: 18rpx; color: #fff; background: #40251dcc; padding: 9rpx 16rpx; border-radius: 99rpx; font-size: 22rpx; }
-.spot-list { background: #fffdfa; border-radius: 22rpx; padding: 0 18rpx; }
-.spot { display: flex; width: 100%; align-items: center; gap: 14rpx; padding: 15rpx 0; text-align: left; border-bottom: 1rpx solid #eee2d8; }
-.spot:last-child { border-bottom: 0; }
-.spot image { width: 112rpx; height: 84rpx; border-radius: 12rpx; flex: none; }
-.spot-on { color: #a94404; }
+.spot-card { padding-top: 14rpx; }
+.spot-info { margin-left: 32rpx; font-weight: 600; }
+.capture-actions { margin: 14rpx 0 4rpx; }
 .skip { display: block; width: 100%; margin-top: 8rpx; }

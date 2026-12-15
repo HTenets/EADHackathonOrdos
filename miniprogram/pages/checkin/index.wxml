@@ -1,18 +1,17 @@
 <view class="screen">
-  <view class="step small muted">到达景点 · 记录此刻</view>
-  <view class="h1">{{place.name}}</view>
-  <view class="meta">挑一个合适的机位，也可以选照片留作纪念</view>
-  <view class="preview-wrap" bindtap="choosePhoto">
+  <view class="row between"><view class="row"><text class="pin">⌖</text><text class="h1">{{place.name}}</text></view><text class="pill">✓ 已到达</text></view>
+  <view class="preview-wrap">
     <image class="checkin-visual" src="{{photo || spots[selected].image}}" mode="aspectFill" />
-    <view class="photo-tip">{{photo ? '已选择照片 · 点击更换' : '＋ 选择照片或现场拍摄'}}</view>
+    <view class="photo-tip">{{photo ? '已选照片' : (selected + 1) + ' / ' + spots.length}}</view>
   </view>
-  <view class="row between section-title"><text class="h2">推荐机位</text><text class="tiny muted">基于场景建议</text></view>
-  <view class="spot-list">
-    <button wx:for="{{spots}}" wx:key="name" class="spot {{selected === index ? 'spot-on' : ''}}" data-index="{{index}}" bindtap="chooseSpot">
-      <image src="{{item.image}}" mode="aspectFill" /><view class="grow"><text class="strong block">{{item.name}}</text><text class="tiny muted block">{{item.detail}}</text></view><text class="pill">{{item.angle}}</text>
-    </button>
+  <view class="card spot-card">
+    <view class="row between"><text class="h2">暖暖推荐机位</text><button class="link small" bindtap="changeSpot">⟳ 换一个</button></view>
+    <view class="list-row"><text class="muted small">位置</text><text class="spot-info">{{spots[selected].location}}</text></view>
+    <view class="list-row"><text class="muted small">光线</text><text class="spot-info">{{spots[selected].light}}</text></view>
+    <view class="list-row"><text class="muted small">角度</text><text class="spot-info">{{spots[selected].angle}}</text></view>
+    <text class="meta block">机位建议为样板，请以现场光线和安全情况为准。</text>
   </view>
-  <view class="meta">机位与光线为样板建议，请以现场情况为准。</view>
-  <button class="primary" bindtap="savePhoto">完成打卡 · 写分享文案</button>
-  <button class="link skip" bindtap="skipPhoto">暂不选照片，直接打卡</button>
+  <view class="row capture-actions"><button class="outline grow" data-source="album" bindtap="choosePhoto">▧ 从相册选</button><button class="primary grow" data-source="camera" bindtap="choosePhoto">◎ 拍照打卡</button></view>
+  <button class="link skip" bindtap="skipPhoto">跳过拍照，直接打卡</button>
+  <button wx:if="{{photo}}" class="primary" bindtap="savePhoto">保存打卡并写分享文案</button>
 </view>

@@ -9,12 +9,35 @@ const samplePrompt = '两天预算800元，想看草原文化，也想去沙漠�
 const sampleCaption = '原来光落在古铜色的墙上，也会像水一样流动。今天，在康巴什收集了一整个秋天。';
 const guide = '这里的古铜色外墙像草原上的磐石。建筑外观让人联想到大漠中风化的岩石。看完建筑，可以留意展陈中的蒙古族服饰和鄂尔多斯青铜文化。';
 const categories = [
-  { type: '吃', title: '蒙古奶茶', description: '咸香奶味，逛完展暖暖胃。', image: 'tea', key: 'food' },
-  { type: '住', title: '乌兰木伦湖畔住宿', description: '看湖景，傍晚散步就能回去。', image: 'hotel', key: 'hotel' },
-  { type: '行', title: '步行去大剧院', description: '沿途看蒙古族头饰造型的建筑。', image: 'theatre', key: 'theatre' },
-  { type: '游', title: '蒙古族服饰展陈', description: '从衣襟与刺绣读懂草原生活。', image: 'costume', key: 'culture' },
-  { type: '购', title: '康巴什麦秆画', description: '麦秆拼出草原风光，轻巧好带。', image: 'craft', key: 'shop' },
+  { type: '吃', title: '蒙古奶茶', description: '咸香奶味，逛完展暖暖胃。', reason: '补充水分与能量，离开展馆后就近休息。', source: '鄂尔多斯市、康巴什区公开资料样板' , image: 'tea', key: 'food' },
+  { type: '住', title: '乌兰木伦湖畔住宿', description: '看湖景，傍晚散步就能回去。', reason: '适合把湖边散步安排在傍晚的行程。', source: '鄂尔多斯市、康巴什区公开资料样板', image: 'hotel', key: 'hotel' },
+  { type: '行', title: '步行去大剧院', description: '沿途看蒙古族头饰造型的建筑。', reason: '顺路串联城市公共建筑，减少折返。', source: '鄂尔多斯市、康巴什区公开资料样板', image: 'theatre', key: 'theatre' },
+  { type: '游', title: '蒙古族服饰展陈', description: '从衣襟与刺绣读懂草原生活。', reason: '从当地服饰和纹样了解草原生活。', source: '鄂尔多斯市、康巴什区公开资料样板', image: 'costume', key: 'culture' },
+  { type: '购', title: '康巴什麦秆画', description: '麦秆拼出草原风光，轻巧好带。', reason: '选择有地方文化主题、便于携带的手作。', source: '鄂尔多斯市、康巴什区公开资料样板', image: 'craft', key: 'shop' },
 ];
+const localCategories = {
+  theatre: [
+    { type: '吃', title: '周边本地餐饮', description: '按当前位置就近补给，营业信息请现场确认。', reason: '演出或参观前后就近用餐，减少折返。', image: 'tea' },
+    { type: '住', title: '康巴什住宿选择', description: '按当日位置与预算选择，价格请以现场为准。', reason: '适合晚间活动后减少跨区往返。', image: 'hotel' },
+    { type: '行', title: '步行与公共接驳', description: '接驳运行信息请以现场指引为准。', reason: '优先确认附近公共接驳，减少短途驾车。', image: 'theatre' },
+    { type: '游', title: '鄂尔多斯大剧院建筑', description: '从建筑轮廓观察城市公共文化空间。', reason: '将建筑参观与康巴什城市漫步串联。', image: 'theatre' },
+    { type: '购', title: '本地文化主题手作', description: '款式与价格请现场查看，原型暂不指定商户。', reason: '优先了解有地方文化说明的商品。', image: 'craft' },
+  ],
+  lake: [
+    { type: '吃', title: '周边本地餐饮', description: '按当前位置就近补给，营业信息请现场确认。', reason: '湖边散步前后安排补水和用餐。', image: 'tea' },
+    { type: '住', title: '康巴什住宿选择', description: '位置与价格请以现场信息为准。', reason: '适合把湖边日落和晚间休息排在同一区域。', image: 'hotel' },
+    { type: '行', title: '湖区步行路线', description: '步道开放情况与无障碍条件请现场确认。', reason: '以步行游览为主，留意现场提示和天气。', image: 'lake' },
+    { type: '游', title: '乌兰木伦湖滨步行', description: '湖区开放与活动安排请以现场公告为准。', reason: '为行程留出自然休息段，缓和连续参观。', image: 'lake' },
+    { type: '购', title: '本地文化主题手作', description: '款式与价格请现场查看，原型暂不指定商户。', reason: '优先了解有地方文化说明的商品。', image: 'craft' },
+  ],
+  desert: [
+    { type: '吃', title: '景区内补给', description: '餐饮点位、营业与价格请以景区现场为准。', reason: '沙漠游览期间就近补水和休息。', image: 'tea' },
+    { type: '住', title: '达拉特旗住宿选择', description: '结合返程时间选择，房价与余量请现场确认。', reason: '晚间返程不便时再考虑留宿。', image: 'hotel' },
+    { type: '行', title: '景区交通与接驳', description: '路线、班次和票价请以景区现场为准。', reason: '先确认景区当日运营安排，再规划往返。', image: 'desert' },
+    { type: '游', title: '沙漠开放体验区', description: '开放线路与项目安排请以景区公告为准。', reason: '优先按体力和天气选择开放线路。', image: 'desert' },
+    { type: '购', title: '本地文化主题手作', description: '款式与价格请现场查看，原型暂不指定商户。', reason: '优先了解有地方文化说明的商品。', image: 'craft' },
+  ],
+};
 const clips = [
   { time: '00:00 – 00:04', text: '远景 · 从树梢摇到博物院', subtitle: '秋天从一片金黄开始。', image: 'clip-1' },
   { time: '00:04 – 00:09', text: '特写 · 沿古铜色外墙平移', subtitle: '光在墙上慢慢流动。', image: 'clip-2' },
@@ -22,7 +45,7 @@ const clips = [
 ];
 const initial = {
   prompt: samplePrompt, districts: ['康巴什区', '达拉特旗'], stops: ['museum', 'theatre', 'lake', 'desert'],
-  budget: 800, discounted: false, note: '', favorite: false, visits: [], clips,
+  budget: 800, discounted: false, note: '', favorite: false, favoriteIds: [], visits: [], clips,
   arrived: false,
 };
 function expenseRows(discounted, stops = initial.stops) {
@@ -80,4 +103,4 @@ function answer(question) {
   const match = answers.find(([pattern]) => pattern.test(question));
   return match ? match[1] : '本地资料暂时没有这条信息。可以问我如何入馆、有没有无障碍通道，或下一站怎么走。';
 }
-module.exports = { districts, places, samplePrompt, sampleCaption, guide, categories, initial, expenseRows, spent, timeline, generate, answer, time };
+module.exports = { districts, places, samplePrompt, sampleCaption, guide, categories, localCategories, initial, expenseRows, spent, timeline, generate, answer, time };
